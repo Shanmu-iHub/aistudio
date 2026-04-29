@@ -39,7 +39,8 @@ export const getTaskResult = (taskId) => API.get(`/task/${taskId}/result`)
 export const getArtifacts = (notebookId) => API.get(`/artifacts/${notebookId}`)
 
 // Download
-export const getDownloadUrl = (artifactId) => `/api/download/${artifactId}`
+const baseURL = import.meta.env.VITE_API_URL || '/api'
+export const getDownloadUrl = (artifactId) => `${baseURL.replace(/\/$/, '')}/download/${artifactId}`
 
 // Extras (Chat Plus Menu)
 export const webSearch      = (notebookId, query)    => API.post('/chat/web-search',       { notebook_id: notebookId, query })
