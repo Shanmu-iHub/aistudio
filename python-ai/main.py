@@ -20,6 +20,10 @@ app.add_middleware(
 
 from routers import source, chat, generate, extras
 
+from fastapi.staticfiles import StaticFiles
+
+app.mount("/storage", StaticFiles(directory=STORAGE_PATH), name="storage")
+
 app.include_router(source.router, prefix="/process", tags=["Source Processing"])
 app.include_router(chat.router, tags=["Chat"])
 app.include_router(generate.router, prefix="/generate", tags=["Generation"])
