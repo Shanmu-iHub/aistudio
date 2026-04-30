@@ -76,7 +76,10 @@ const NotebookCard = ({ notebook, onClick, onDelete }) => {
   const [menuOpen, setMenuOpen] = useState(false)
   const date = new Date(notebook.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
   return (
-    <div className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all duration-200 flex flex-col gap-3">
+    <div
+      className="bg-white rounded-2xl p-5 border border-slate-200 hover:border-blue-300 hover:shadow-md transition-all duration-200 flex flex-col gap-3 cursor-pointer"
+      onClick={() => onClick(notebook._id)}
+    >
       <div className="flex items-start justify-between">
         <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
           <IconNotebook className="w-6 h-6" />
@@ -87,7 +90,7 @@ const NotebookCard = ({ notebook, onClick, onDelete }) => {
           </button>
           {menuOpen && (
             <div className="absolute right-0 top-8 bg-white rounded-xl shadow-lg border border-slate-200 z-10 min-w-[130px] py-1">
-              <button onClick={() => { setMenuOpen(false); onClick(notebook._id) }} className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Open</button>
+              <button onClick={e => { e.stopPropagation(); setMenuOpen(false); onClick(notebook._id) }} className="w-full text-left px-4 py-2 text-sm text-slate-700 hover:bg-slate-50">Open</button>
               <button onClick={e => { e.stopPropagation(); setMenuOpen(false); onDelete(notebook._id) }} className="w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-red-50">Delete</button>
             </div>
           )}
@@ -108,7 +111,7 @@ const NotebookCard = ({ notebook, onClick, onDelete }) => {
             {notebook.source_count || 0} Source{notebook.source_count !== 1 ? 's' : ''}
           </span>
         </div>
-        <button onClick={() => onClick(notebook._id)} className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg border border-blue-200 text-blue-600 text-xs font-semibold hover:bg-blue-50 transition-colors">
+        <button onClick={e => { e.stopPropagation(); onClick(notebook._id) }} className="flex items-center gap-1.5 px-4 py-1.5 rounded-lg border border-blue-200 text-blue-600 text-xs font-semibold hover:bg-blue-50 transition-colors">
           Open <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
         </button>
       </div>
