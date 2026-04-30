@@ -108,27 +108,39 @@ const MindMapNode = ({ data }) => {
   const isBranch = data.isBranch
   
   return (
-    <div className={`group relative transition-all duration-300 ${isRoot ? 'scale-110 px-6 py-3 bg-[#1d1d1d] border-2 border-white/30 rounded-full shadow-[0_0_30px_rgba(255,255,255,0.1)]' : isBranch ? 'px-5 py-2.5 glass rounded-2xl border border-white/10' : 'px-4 py-2 glass rounded-xl border border-white/5 opacity-90'}`}>
-      {!isRoot && <Handle type="target" position={Position.Left} className="!w-1 !h-1 !bg-white/20 !border-0" />}
+    <div className={`group relative transition-all duration-300 ${
+      isRoot
+        ? 'scale-110 px-6 py-3 bg-blue-600 border-2 border-blue-500 rounded-full shadow-lg shadow-blue-200'
+        : isBranch
+        ? 'px-5 py-2.5 bg-white rounded-2xl border border-blue-200 shadow-md shadow-blue-100'
+        : 'px-4 py-2 bg-blue-50 rounded-xl border border-blue-100 shadow-sm'
+    }`}>
+      {!isRoot && <Handle type="target" position={Position.Left} className="!w-1.5 !h-1.5 !bg-blue-300 !border-0" />}
       
       <div className="flex items-center gap-3">
         {isBranch && data.hasChildren && (
           <button 
             onClick={(e) => { e.stopPropagation(); data.onToggle(); }}
-            className={`w-5 h-5 rounded-md flex items-center justify-center transition-all ${data.isExpanded ? 'bg-brand-600/20 text-brand-400 rotate-90' : 'bg-white/5 text-gray-500 hover:bg-white/10'}`}
+            className={`w-5 h-5 rounded-md flex items-center justify-center transition-all ${
+              data.isExpanded ? 'bg-blue-100 text-blue-600 rotate-90' : 'bg-blue-50 text-blue-400 hover:bg-blue-100'
+            }`}
           >
             {data.isExpanded ? '▾' : '▸'}
           </button>
         )}
-        <span className={`whitespace-nowrap font-bold tracking-tight ${isRoot ? 'text-white text-lg uppercase' : isBranch ? 'text-gray-100 text-sm' : 'text-gray-400 text-xs'}`}>
+        <span className={`whitespace-nowrap font-bold tracking-tight ${
+          isRoot ? 'text-white text-base uppercase' : isBranch ? 'text-slate-800 text-sm' : 'text-slate-600 text-xs'
+        }`}>
           {data.label}
         </span>
       </div>
 
-      {(isRoot || isBranch) && <Handle type="source" position={Position.Right} className="!w-1 !h-1 !bg-white/20 !border-0" />}
+      {(isRoot || isBranch) && <Handle type="source" position={Position.Right} className="!w-1.5 !h-1.5 !bg-blue-300 !border-0" />}
       
-      {/* Glow Effect */}
-      <div className={`absolute -inset-0.5 rounded-[inherit] opacity-0 group-hover:opacity-100 transition-opacity blur-md -z-10 bg-gradient-to-r ${isRoot ? 'from-white/10 to-white/5' : 'from-brand-500/10 to-blue-500/10'}`} />
+      {/* Hover glow */}
+      <div className={`absolute -inset-0.5 rounded-[inherit] opacity-0 group-hover:opacity-100 transition-opacity blur-sm -z-10 ${
+        isRoot ? 'bg-blue-400/30' : 'bg-blue-200/40'
+      }`} />
     </div>
   )
 }
@@ -187,7 +199,7 @@ const MindmapViewer = ({ data }) => {
         source: 'root',
         target: branchId,
         animated: true,
-        style: { stroke: 'rgba(255,255,255,0.1)', strokeWidth: 2 },
+        style: { stroke: '#bfdbfe', strokeWidth: 2 },
       })
 
       if (isExp && Array.isArray(kids)) {
@@ -207,7 +219,7 @@ const MindmapViewer = ({ data }) => {
             id: `e-${branchId}-${childId}`,
             source: branchId,
             target: childId,
-            style: { stroke: 'rgba(255,255,255,0.05)', strokeWidth: 1 },
+            style: { stroke: '#dbeafe', strokeWidth: 1 },
           })
         })
       }
@@ -227,7 +239,7 @@ const MindmapViewer = ({ data }) => {
   }, [expanded, transformData, setNodes, setEdges])
 
   return (
-    <div className="w-full aspect-[16/10] bg-[#07070a] rounded-3xl overflow-hidden border border-white/5 relative group/flow">
+    <div className="w-full aspect-[16/10] bg-slate-50 rounded-3xl overflow-hidden border border-blue-100 shadow-lg relative group/flow">
       <ReactFlow
         nodes={nodes}
         edges={edges}
@@ -236,26 +248,26 @@ const MindmapViewer = ({ data }) => {
         nodeTypes={nodeTypes}
         connectionLineType={ConnectionLineType.SmoothStep}
         fitView
-        colorMode="dark"
+        colorMode="light"
         proOptions={{ hideAttribution: true }}
         minZoom={0.2}
         maxZoom={2}
       >
-        <Background color="#1a1a2e" variant="dots" gap={20} size={1} />
+        <Background color="#bfdbfe" variant="dots" gap={20} size={1} />
         <Controls 
-          className="!bg-black/40 !border-white/10 !shadow-none ring-1 ring-white/5 !rounded-xl !p-1" 
+          className="!bg-white !border-blue-200 !shadow-md !rounded-xl !p-1" 
           showInteractive={false}
         />
         <Panel position="top-right" className="p-3">
-          <div className="glass px-4 py-2 rounded-full border border-white/5 flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full bg-brand-500 animate-pulse" />
-            <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none">Interactive Explorer</span>
+          <div className="bg-white px-4 py-2 rounded-full border border-blue-200 shadow-sm flex items-center gap-2">
+            <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+            <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest leading-none">Interactive Explorer</span>
           </div>
         </Panel>
       </ReactFlow>
       
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover/flow:opacity-100 transition-opacity duration-700">
-        <p className="text-[9px] font-bold text-gray-500 uppercase tracking-widest bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/5">
+        <p className="text-[9px] font-bold text-blue-500 uppercase tracking-widest bg-white/80 backdrop-blur-md px-3 py-1 rounded-full border border-blue-100 shadow-sm">
           Drag nodes to arrange • Scroll to zoom • Click buttons to expand
         </p>
       </div>
