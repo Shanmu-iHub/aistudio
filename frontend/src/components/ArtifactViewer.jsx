@@ -721,6 +721,8 @@ const LABELS = { quiz: 'Quiz', flashcards: 'Flashcards', mindmap: 'Mind Map', pp
 export default function ArtifactViewer({ artifact, onClose }) {
   if (!artifact) return null
   const data = artifact.content_json
+  const getDownloadUrl = (id) => `${import.meta.env.VITE_API_URL || 'http://localhost:3001/api'}/download/${id}`
+  const getStorageUrl = (url) => url ? `${import.meta.env.VITE_API_URL ? import.meta.env.VITE_API_URL.replace('/api', '') : 'http://localhost:3001'}${url}` : null
 
   const renderContent = () => {
     if (!data) return (
@@ -734,7 +736,7 @@ export default function ArtifactViewer({ artifact, onClose }) {
       case 'flashcards':  return <FlashcardViewer data={data} />
       case 'mindmap':     return <MindmapViewer data={data} />
       case 'ppt':         return <SlidesViewer data={data} />
-      case 'audio':       return <AudioViewer data={data} fileUrl={artifact.file_url} />
+      case 'audio':       return <AudioViewer data={data} fileUrl={getStorageUrl(artifact.file_url)} />
       case 'report':      return <ReportViewer data={data} />
       case 'infographic': return <InfographicViewer data={data} />
       case 'table':       return <TableViewer data={data} />

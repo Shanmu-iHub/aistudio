@@ -180,8 +180,8 @@ Return ONLY valid JSON - no markdown, no explanation:
   "title": "Report Title",
   "executive_summary": "2-3 sentence overview",
   "key_findings": ["Finding 1", "Finding 2", "Finding 3"],
-  "detailed_analysis": "Full detailed analysis paragraphs",
-  "conclusions": "Conclusion paragraph",
+  "detailed_analysis": "2 concise paragraphs analyzing key elements (Keep this short to prevent timeouts)",
+  "conclusions": "Concise conclusion paragraph",
   "recommendations": ["Recommendation 1", "Recommendation 2"]
 }}"""
     response = safe_generate(prompt)
