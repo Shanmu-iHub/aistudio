@@ -501,15 +501,15 @@ const ArtifactPanel = ({ notebookId }) => {
   }
 
   const GENERATORS = [
-    { type: 'quiz', label: 'Quiz', icon: '📝', color: 'from-violet-600 to-purple-600' },
-    { type: 'flashcards', label: 'Flashcards', icon: '🃏', color: 'from-blue-600 to-cyan-600' },
-    { type: 'mindmap', label: 'Mind Map', icon: '🧠', color: 'from-emerald-600 to-teal-600' },
-    { type: 'ppt', label: 'Slides', icon: '📊', color: 'from-orange-600 to-amber-600' },
-    { type: 'audio', label: 'Audio', icon: '🎙️', color: 'from-pink-600 to-rose-600' },
-    { type: 'report', label: 'Report', icon: '📋', color: 'from-indigo-600 to-blue-600' },
-    { type: 'infographic', label: 'Infographic', icon: '🎨', color: 'from-fuchsia-600 to-pink-600' },
-    { type: 'table', label: 'Data Table', icon: '📑', color: 'from-teal-600 to-green-600' },
-    { type: 'video', label: 'AI Video', icon: '🎬', color: 'from-red-600 to-pink-600' },
+    { type: 'quiz', label: 'Quiz', icon: <MdQuiz /> },
+    { type: 'flashcards', label: 'Flashcards', icon: <MdStyle /> },
+    { type: 'mindmap', label: 'Mind Map', icon: <MdAccountTree /> },
+    { type: 'ppt', label: 'Slides', icon: <MdSlideshow /> },
+    { type: 'audio', label: 'Audio', icon: <MdMic /> },
+    { type: 'report', label: 'Report', icon: <MdAssignment /> },
+    { type: 'infographic', label: 'Infographic', icon: <MdAutoAwesome /> },
+    { type: 'table', label: 'Data Table', icon: <MdTableChart /> },
+    { type: 'video', label: 'AI Video', icon: <MdMovieEdit /> },
   ]
   const typeIcons = Object.fromEntries(GENERATORS.map(g => [g.type, g.icon]))
   const activeTasks = Object.entries(tasks)
@@ -525,7 +525,7 @@ const ArtifactPanel = ({ notebookId }) => {
               <button key={g.type} id={`generate-${g.type}-btn`}
                 className={`glass rounded-xl p-3 text-left hover:bg-white/8 transition-all ${isRunning ? 'opacity-70' : ''}`}
                 onClick={() => !isRunning && generate(g.type)} disabled={loading || isRunning}>
-                <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${g.color} flex items-center justify-center text-base mb-2`}>{g.icon}</div>
+                <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-base mb-2 !text-white shadow-sm">{g.icon}</div>
                 <div className="text-xs font-medium text-gray-300">{g.label}</div>
                 {isRunning && <div className="mt-1.5 h-1 bg-white/10 rounded-full overflow-hidden"><div className="h-full bg-gradient-to-r from-brand-600 to-blue-600 rounded-full animate-pulse w-3/4" /></div>}
               </button>

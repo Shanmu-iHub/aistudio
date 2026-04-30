@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import { MdQuiz, MdStyle, MdAccountTree, MdSlideshow, MdMic, MdAssignment, MdAutoAwesome, MdTableChart, MdMovieEdit } from 'react-icons/md'
 import { 
   ReactFlow, 
   Background, 
@@ -704,7 +705,17 @@ const VideoViewer = ({ data }) => {
 }
 
 // ── Main Modal ────────────────────────────────────────────────────────────────
-const ICONS = { quiz: '📝', flashcards: '🃏', mindmap: '🧠', ppt: '📊', audio: '🎙️', report: '📋', infographic: '📊', table: '📑', video: '🎬' }
+const ICONS = { 
+  quiz: <MdQuiz />, 
+  flashcards: <MdStyle />, 
+  mindmap: <MdAccountTree />, 
+  ppt: <MdSlideshow />, 
+  audio: <MdMic />, 
+  report: <MdAssignment />, 
+  infographic: <MdAutoAwesome />, 
+  table: <MdTableChart />, 
+  video: <MdMovieEdit /> 
+}
 const LABELS = { quiz: 'Quiz', flashcards: 'Flashcards', mindmap: 'Mind Map', ppt: 'Slides', audio: 'Audio Summary', report: 'Report', infographic: 'Infographic', table: 'Data Table', video: 'AI Video' }
 
 export default function ArtifactViewer({ artifact, onClose }) {
