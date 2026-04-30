@@ -600,7 +600,11 @@ const SummaryPanel = ({ notebookId, summary: initialSummary }) => {
           {loading ? <span className="w-3 h-3 border-2 border-white/20 border-t-white rounded-full animate-spin" /> : <IconRefresh className="w-3 h-3" />} {loading ? 'Generating...' : 'Refresh'}
         </button>
       </div>
-      {summary ? <p className="text-sm text-gray-400 leading-relaxed">{summary}</p> : (
+      {summary ? (
+        <div className="prose prose-sm prose-slate max-w-none text-sm text-slate-600 leading-relaxed max-h-64 overflow-y-auto custom-scrollbar pr-1">
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>{summary}</ReactMarkdown>
+        </div>
+      ) : (
         <div className="text-center py-4">
           <p className="text-sm text-gray-600 mb-2">No summary yet</p>
           <button className="btn-primary text-xs py-1.5 mx-auto flex items-center gap-1" onClick={generate} disabled={loading}>{loading ? 'Generating...' : <><IconSpark className="w-3.5 h-3.5" /> Generate Summary</>}</button>
@@ -658,7 +662,7 @@ export default function NotebookView() {
   )
 
   return (
-    <div className="gradient-bg learning-shell min-h-screen flex flex-col">
+    <div className="gradient-bg learning-shell h-[100dvh] flex flex-col">
       {/* Header */}
       <header className="glass sticky top-0 z-40 border-b border-slate-200/80">
         <div className="px-3 md:px-6 py-3 flex items-center gap-2 md:gap-4">
