@@ -43,21 +43,103 @@ router.get('/download/:artifact_id', async (req, res) => {
 
     // 2. Mindmap, Infographic, Flashcards -> PDF
     if (['mindmap', 'infographic', 'flashcards'].includes(type) && data) {
+      
+      if (type === 'mindmap') {
+        // ── Visual Mind Map PDF (landscape) ──────────────────────────────────
+        const doc = new PDFDocument({ size: 'A3', layout: 'landscape', margin: 30 });
+        res.setHeader('Content-Type', 'application/pdf');
+        res.setHeader('Content-Disposition', `attachment; filename="mindmap_${artifact._id}.pdf"`);
+        doc.pipe(res);
+
+        const W = doc.page.width;
+        const H = doc.page.height;
+        const cx = W / 2;
+        const cy = H / 2;
+
+        const COLORS = ['#2563EB', '#7C3AED', '#0891B2', '#059669', '#DC2626', '#D97706', '#DB2777', '#4F46E5'];
+        const nodes = data.nodes || [];
+
+        // ── Helper: wrap text ──────────────────────────────────────────
+        const drawWrappedText = (text, x, y, maxWidth, fontSize, color) => {
+          doc.save().fillColor(color).fontSize(fontSize);
+          doc.text(text, x - maxWidth / 2, y - fontSize * 0.7, { width: maxWidth, align: 'center', lineBreak: true });
+          doc.restore();
+        };
+
+        // ── Draw connecting line ──────────────────────────────────────
+        const drawLine = (x1, y1, x2, y2, color) => {
+          doc.save().strokeColor(color).lineWidth(2).moveTo(x1, y1).lineTo(x2, y2).stroke().restore();
+        };
+
+        // ── Central node ────────────────────────────────────────────
+        const centerR = 60;
+        doc.save().circle(cx, cy, centerR).fillColor('#1E3A8A').fill();
+        doc.circle(cx, cy, centerR).strokeColor('#60A5FA').lineWidth(3).stroke();
+        const topicText = (data.topic || 'Mind Map').substring(0, 40);
+        doc.save().fillColor('#FFFFFF').fontSize(13).text(topicText, cx - 55, cy - 15, { width: 110, align: 'center', lineBreak: true }).restore();
+
+        // ── Branch nodes ─────────────────────────────────────────────
+        const angleStep = (2 * Math.PI) / Math.max(nodes.length, 1);
+        const branchR = 38;
+        const orbitRadius = Math.min(W, H) * 0.30;
+
+        nodes.forEach((node, ni) => {
+          const angle = ni * angleStep - Math.PI / 2;
+          const bx = cx + orbitRadius * Math.cos(angle);
+          const by = cy + orbitRadius * Math.sin(angle);
+          const branchColor = COLORS[ni % COLORS.length];
+
+          // Line from center to branch
+          const lineStartX = cx + (centerR + 2) * Math.cos(angle);
+          const lineStartY = cy + (centerR + 2) * Math.sin(angle);
+          drawLine(lineStartX, lineStartY, bx, by, branchColor);
+
+          // Branch circle
+          doc.save().circle(bx, by, branchR).fillColor(branchColor).fill().restore();
+          const labelText = (node.label || '').substring(0, 30);
+          doc.save().fillColor('#FFFFFF').fontSize(10).text(labelText, bx - 34, by - 12, { width: 68, align: 'center', lineBreak: true }).restore();
+
+          // ── Child nodes ─────────────────────────────────────────
+          const children = node.children || [];
+          const childR = 24;
+          const childOrbit = 105;
+          const childAngleSpread = Math.PI * 0.55;
+          const childBaseAngle = angle - childAngleSpread / 2;
+          const childStep = children.length > 1 ? childAngleSpread / (children.length - 1) : 0;
+
+          children.forEach((child, ci) => {
+            const ca = children.length === 1 ? angle : childBaseAngle + ci * childStep;
+            const chx = bx + childOrbit * Math.cos(ca);
+            const chy = by + childOrbit * Math.sin(ca);
+
+            // Clamp to page
+            const safex = Math.max(childR + 5, Math.min(W - childR - 5, chx));
+            const safey = Math.max(childR + 5, Math.min(H - childR - 5, chy));
+
+            // Line from branch to child
+            const cLineX = bx + (branchR + 1) * Math.cos(ca);
+            const cLineY = by + (branchR + 1) * Math.sin(ca);
+            doc.save().strokeColor(branchColor).lineWidth(1.5).opacity(0.7)
+              .moveTo(cLineX, cLineY).lineTo(safex, safey).stroke().restore();
+
+            // Child circle
+            doc.save().circle(safex, safey, childR).fillColor('#EFF6FF').fill();
+            doc.circle(safex, safey, childR).strokeColor(branchColor).lineWidth(1.5).stroke().restore();
+            const childText = String(child || '').substring(0, 25);
+            drawWrappedText(childText, safex, safey, childR * 1.8, 8, '#1E3A8A');
+          });
+        });
+
+        doc.end();
+        return;
+      }
+      
       const doc = new PDFDocument();
       res.setHeader('Content-Type', 'application/pdf');
       res.setHeader('Content-Disposition', `attachment; filename="${type}_${artifact._id}.pdf"`);
       doc.pipe(res);
       
-      if (type === 'mindmap') {
-        doc.fontSize(24).text(data.topic || 'Mind Map', { align: 'center' }).moveDown();
-        (data.nodes || []).forEach(node => {
-          doc.fontSize(16).text(node.label || '');
-          (node.children || []).forEach(child => {
-            doc.fontSize(12).text(`  • ${child}`);
-          });
-          doc.moveDown();
-        });
-      } else if (type === 'flashcards') {
+      if (type === 'flashcards') {
         doc.fontSize(24).text(data.title || 'Flashcards', { align: 'center' }).moveDown();
         (data.cards || []).forEach((c, i) => {
           doc.fontSize(14).text(`Q${i+1}: ${c.front}`, { underline: true });
