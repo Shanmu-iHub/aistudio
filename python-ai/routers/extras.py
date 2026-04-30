@@ -176,7 +176,7 @@ Return ONLY a valid JSON array:
 # ── Endpoints ─────────────────────────────────────────────────────────────────
 
 @router.post("/web-search")
-async def web_search(req: ExtrasRequest):
+def web_search(req: ExtrasRequest):
     """Search the web using Serper API, then summarise results in context."""
     try:
         if not req.content.strip():
@@ -262,7 +262,7 @@ Answer:"""
 
 
 @router.post("/recommend-videos")
-async def recommend_videos(req: ExtrasRequest):
+def recommend_videos(req: ExtrasRequest):
     """Find YouTube videos related to the notebook's topics."""
     try:
         if not req.content.strip():
@@ -288,7 +288,7 @@ async def recommend_videos(req: ExtrasRequest):
 
 
 @router.post("/recommend-sources")
-async def recommend_sources(req: ExtrasRequest):
+def recommend_sources(req: ExtrasRequest):
     """Find free educational resources (articles, PDFs, courses) related to notebook topics."""
     try:
         if not req.content.strip():
@@ -320,7 +320,7 @@ async def recommend_sources(req: ExtrasRequest):
 
 
 @router.post("/deep-think")
-async def deep_think(req: ExtrasRequest):
+def deep_think(req: ExtrasRequest):
     """Chain-of-thought enhanced reasoning with notebook context."""
     try:
         if not req.content.strip():

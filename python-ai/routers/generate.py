@@ -32,7 +32,7 @@ def save_json(data, prefix: str) -> str:
 
 
 @router.post("/summary")
-async def generate_summary(req: SummaryRequest):
+def generate_summary(req: SummaryRequest):
     try:
         from services.ai_service import generate_summary as ai_summary
         if not req.content or not req.content.strip():
@@ -46,7 +46,7 @@ async def generate_summary(req: SummaryRequest):
 
 
 @router.post("/quiz")
-async def generate_quiz(req: GenerateRequest):
+def generate_quiz(req: GenerateRequest):
     try:
         from services.ai_service import generate_quiz as ai_quiz
         if not req.content.strip():
@@ -61,7 +61,7 @@ async def generate_quiz(req: GenerateRequest):
 
 
 @router.post("/flashcards")
-async def generate_flashcards(req: GenerateRequest):
+def generate_flashcards(req: GenerateRequest):
     try:
         from services.ai_service import generate_flashcards as ai_flashcards
         if not req.content.strip():
@@ -76,7 +76,7 @@ async def generate_flashcards(req: GenerateRequest):
 
 
 @router.post("/mindmap")
-async def generate_mindmap(req: GenerateRequest):
+def generate_mindmap(req: GenerateRequest):
     try:
         from services.ai_service import generate_mindmap as ai_mindmap
         if not req.content.strip():
@@ -91,7 +91,7 @@ async def generate_mindmap(req: GenerateRequest):
 
 
 @router.post("/report")
-async def generate_report(req: GenerateRequest):
+def generate_report(req: GenerateRequest):
     try:
         from services.ai_service import generate_report as ai_report
         if not req.content.strip():
@@ -106,7 +106,7 @@ async def generate_report(req: GenerateRequest):
 
 
 @router.post("/infographic")
-async def generate_infographic(req: GenerateRequest):
+def generate_infographic(req: GenerateRequest):
     try:
         from services.ai_service import generate_infographic as ai_infographic
         if not req.content.strip():
@@ -121,7 +121,7 @@ async def generate_infographic(req: GenerateRequest):
 
 
 @router.post("/table")
-async def generate_table(req: GenerateRequest):
+def generate_table(req: GenerateRequest):
     try:
         from services.ai_service import generate_table as ai_table
         if not req.content.strip():
@@ -136,7 +136,7 @@ async def generate_table(req: GenerateRequest):
 
 
 @router.post("/ppt")
-async def generate_ppt(req: GenerateRequest):
+def generate_ppt(req: GenerateRequest):
     try:
         from pptx import Presentation
         from pptx.util import Inches, Pt
@@ -201,7 +201,7 @@ Return ONLY valid JSON - no markdown, no explanation:
 
 
 @router.post("/audio")
-async def generate_audio(req: GenerateRequest):
+def generate_audio(req: GenerateRequest):
     try:
         from gtts import gTTS
         from services.ai_service import generate_summary as ai_summary
@@ -225,7 +225,7 @@ async def generate_audio(req: GenerateRequest):
 
 
 @router.post("/video")
-async def generate_video_route(req: GenerateRequest):
+def generate_video_route(req: GenerateRequest):
     try:
         from services.ai_service import generate_video as ai_video
         if not req.content.strip():

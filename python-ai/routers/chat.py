@@ -12,7 +12,7 @@ class ChatRequest(BaseModel):
 
 
 @router.post("/chat")
-async def chat(req: ChatRequest):
+def chat(req: ChatRequest):
     try:
         if not req.content.strip():
             return JSONResponse(status_code=400, content={"error": "Content is required"})

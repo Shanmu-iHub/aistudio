@@ -7,7 +7,7 @@ router = APIRouter()
 
 
 @router.post("/source")
-async def process_source(
+def process_source(
     type: str = Form(...),
     file: UploadFile = File(None),
     url: str = Form(None),
