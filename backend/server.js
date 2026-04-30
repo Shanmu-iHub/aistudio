@@ -40,7 +40,26 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/notebookl
   .then(() => {
     console.log('✅ Connected to MongoDB');
     const PORT = process.env.PORT || 3001;
-    app.listen(PORT, () => console.log(`🚀 Backend at http://localhost:${PORT}`));
+    app.listen(PORT, () => {
+      console.log(`🚀 Backend at http://localhost:${PORT}`);
+
+      // ── Keep-alive pinger: prevent Render free tier from sleeping ──────────
+      const PYTHON_AI_URL = process.env.PYTHON_AI_URL;
+      if (PYTHON_AI_URL) {
+        const axios = require('axios');
+        setInterval(async () => {
+          try {
+            await axios.get(`${PYTHON_AI_URL}/health`, { timeout: 10000 });
+            console.log('💓 Python AI keep-alive ping OK');
+          } catch (e) {
+            console.warn('⚠️  Python AI keep-alive ping failed:', e.message);
+          }
+        }, 10 * 60 * 1000); // every 10 minutes
+        console.log(`💓 Keep-alive pinger started for ${PYTHON_AI_URL}`);
+      } else {
+        console.warn('⚠️  PYTHON_AI_URL not set — skipping keep-alive pinger');
+      }
+    });
   })
   .catch(err => {
     console.error('❌ MongoDB error:', err.message);
