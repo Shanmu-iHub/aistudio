@@ -29,6 +29,7 @@ app.use('/api/notebooks', require('./routes/notebooks'));
 app.use('/api/sources', (req, res, next) => { res.setTimeout(300000); next(); });
 app.use('/api/chat', (req, res, next) => { res.setTimeout(300000); next(); });
 app.use('/api/generate', (req, res, next) => { res.setTimeout(300000); next(); });
+app.use('/api', (req, res, next) => { if (req.path.startsWith('/download')) { res.setTimeout(600000); } next(); });
 
 app.use('/api/sources', require('./routes/sources'));
 app.use('/api/chat', require('./routes/chat'));

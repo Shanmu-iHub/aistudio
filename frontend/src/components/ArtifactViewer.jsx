@@ -451,27 +451,33 @@ const VideoViewer = ({ data }) => {
     window.speechSynthesis.speak(msg)
   }
 
-  // Playback Loop
+  // Use a ref to always have latest time inside the interval (avoids stale closure)
+  const timeRef = useRef(0)
+  timeRef.current = time
+
+  // Playback Loop — stable interval, only depends on isPlaying
   useEffect(() => {
-    let interval;
-    if (isPlaying && time < totalTime) {
-      interval = setInterval(() => {
-        setTime(prev => {
-          if (prev >= totalTime) { setIsPlaying(false); return totalTime }
-          return prev + 0.1
-        })
-      }, 100)
-    }
+    if (!isPlaying) return
+    const interval = setInterval(() => {
+      setTime(prev => {
+        if (prev + 0.1 >= totalTime) {
+          // Auto-rewind to beginning
+          lastSlideRef.current = -1
+          return 0
+        }
+        return prev + 0.1
+      })
+    }, 100)
     return () => clearInterval(interval)
-  }, [isPlaying, time, totalTime])
+  }, [isPlaying, totalTime])
 
   // Trigger Narration on Slide Change
   useEffect(() => {
-    if (cur !== lastSlideRef.current && isPlaying) {
-      speak(slides[cur]?.text)
+    if (cur !== lastSlideRef.current) {
       lastSlideRef.current = cur
+      if (isPlaying) speak(slides[cur]?.text)
     }
-  }, [cur, isPlaying])
+  }, [cur])
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
