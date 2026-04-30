@@ -24,6 +24,12 @@ app.get('/health', (req, res) => res.json({ status: 'ok', timestamp: new Date() 
 
 // Routes
 app.use('/api/notebooks', require('./routes/notebooks'));
+
+// Extended timeout for all AI-backed routes (handles Render cold-start wake-up)
+app.use('/api/sources', (req, res, next) => { res.setTimeout(300000); next(); });
+app.use('/api/chat', (req, res, next) => { res.setTimeout(300000); next(); });
+app.use('/api/generate', (req, res, next) => { res.setTimeout(300000); next(); });
+
 app.use('/api/sources', require('./routes/sources'));
 app.use('/api/chat', require('./routes/chat'));
 app.use('/api', require('./routes/generate'));
