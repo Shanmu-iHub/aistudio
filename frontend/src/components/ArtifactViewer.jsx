@@ -24,37 +24,37 @@ const QuizViewer = ({ data }) => {
   return (
     <div className="space-y-5">
       {Object.keys(answers).length === questions.length && questions.length > 0 && (
-        <div className="glass rounded-xl p-4 text-center border border-brand-500/30">
+        <div className="bg-blue-50 rounded-xl p-4 text-center border border-blue-200">
           <div className="text-3xl mb-1">{score === questions.length ? '🎉' : score >= questions.length / 2 ? '👍' : '📚'}</div>
-          <div className="text-2xl font-bold text-white">{score}/{questions.length}</div>
-          <div className="text-xs text-gray-500 mt-1">Questions Correct</div>
+          <div className="text-2xl font-bold text-blue-900">{score}/{questions.length}</div>
+          <div className="text-xs text-blue-600 mt-1">Questions Correct</div>
         </div>
       )}
       {questions.map((q, qi) => {
         const selected = answers[qi]
         const correct = q.answer
         return (
-          <div key={qi} className="glass rounded-xl p-5">
+          <div key={qi} className="bg-white border border-slate-200 shadow-sm rounded-xl p-5">
             <div className="flex gap-3 mb-4">
-              <span className="tag bg-brand-600/30 text-brand-400 flex-shrink-0">Q{qi + 1}</span>
-              <p className="text-sm font-medium text-white leading-relaxed">{q.question}</p>
+              <span className="tag bg-blue-100 text-blue-700 font-bold px-2 py-0.5 rounded flex-shrink-0">Q{qi + 1}</span>
+              <p className="text-sm font-medium text-slate-900 leading-relaxed">{q.question}</p>
             </div>
             <div className="grid gap-2">
               {(q.options || []).map((opt, oi) => {
                 let cls = 'w-full text-left px-4 py-2.5 rounded-lg text-sm transition-all border '
-                if (!selected) cls += 'border-white/10 glass hover:border-brand-500/50 hover:bg-brand-600/10 text-gray-300 cursor-pointer'
-                else if (opt === correct) cls += 'border-green-500/60 bg-green-500/10 text-green-400'
-                else if (opt === selected) cls += 'border-red-500/60 bg-red-500/10 text-red-400'
-                else cls += 'border-white/5 text-gray-600 cursor-default'
+                if (!selected) cls += 'border-slate-200 bg-slate-50 hover:border-blue-300 hover:bg-blue-50 text-slate-700 cursor-pointer'
+                else if (opt === correct) cls += 'border-green-400 bg-green-50 text-green-800'
+                else if (opt === selected) cls += 'border-red-400 bg-red-50 text-red-800'
+                else cls += 'border-slate-100 text-slate-400 cursor-default'
                 return (
                   <button key={oi} className={cls} onClick={() => !selected && setAnswers(p => ({ ...p, [qi]: opt }))}>
-                    <span className="font-semibold mr-2 text-brand-400">{String.fromCharCode(65 + oi)}.</span>{opt}
+                    <span className="font-semibold mr-2 text-blue-600">{String.fromCharCode(65 + oi)}.</span>{opt}
                   </button>
                 )
               })}
             </div>
             {selected && q.explanation && (
-              <div className="mt-3 p-3 bg-blue-500/10 border border-blue-500/20 rounded-lg text-xs text-blue-300">
+              <div className="mt-3 p-3 bg-blue-50 border border-blue-100 rounded-lg text-xs text-blue-800">
                 <span className="font-semibold">💡 </span>{q.explanation}
               </div>
             )}
@@ -77,26 +77,26 @@ const FlashcardViewer = ({ data }) => {
   return (
     <div className="flex flex-col items-center gap-6 py-2">
       <div className="flex gap-1.5 flex-wrap justify-center">
-        {cards.map((_, i) => <div key={i} className={`w-2 h-2 rounded-full transition-all ${i === idx ? 'bg-brand-500 w-5' : 'bg-white/15'}`} />)}
+        {cards.map((_, i) => <div key={i} className={`w-2 h-2 rounded-full transition-all ${i === idx ? 'bg-blue-500 w-5' : 'bg-slate-200'}`} />)}
       </div>
       <div className="w-full max-w-lg" style={{ perspective: '1000px' }}>
         <div onClick={() => setFlipped(f => !f)} className="relative cursor-pointer select-none transition-transform duration-500"
           style={{ transformStyle: 'preserve-3d', transform: flipped ? 'rotateY(180deg)' : 'none', minHeight: '220px' }}>
-          <div className="absolute inset-0 glass rounded-2xl p-8 flex flex-col items-center justify-center text-center" style={{ backfaceVisibility: 'hidden' }}>
-            <p className="text-xs text-brand-400 font-semibold uppercase tracking-widest mb-4">Question</p>
-            <p className="text-lg font-medium text-white leading-relaxed">{card.front}</p>
-            <p className="text-xs text-gray-600 mt-6 animate-pulse">Click to reveal →</p>
+          <div className="absolute inset-0 bg-white border border-slate-200 shadow-md rounded-2xl p-8 flex flex-col items-center justify-center text-center" style={{ backfaceVisibility: 'hidden' }}>
+            <p className="text-xs text-blue-500 font-semibold uppercase tracking-widest mb-4">Question</p>
+            <p className="text-lg font-medium text-slate-800 leading-relaxed">{card.front}</p>
+            <p className="text-xs text-slate-400 mt-6 animate-pulse">Click to reveal →</p>
           </div>
-          <div className="absolute inset-0 rounded-2xl p-8 flex flex-col items-center justify-center text-center bg-brand-600/10 border border-brand-500/40" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
-            <p className="text-xs text-green-400 font-semibold uppercase tracking-widest mb-4">Answer</p>
-            <p className="text-lg font-medium text-white leading-relaxed">{card.back}</p>
+          <div className="absolute inset-0 rounded-2xl p-8 flex flex-col items-center justify-center text-center bg-blue-50 border border-blue-200 shadow-md" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
+            <p className="text-xs text-green-600 font-semibold uppercase tracking-widest mb-4">Answer</p>
+            <p className="text-lg font-medium text-slate-900 leading-relaxed">{card.back}</p>
           </div>
         </div>
       </div>
       <div className="flex gap-3 items-center">
-        <button className="btn-secondary" onClick={() => go(-1)} disabled={idx === 0}>← Prev</button>
-        <span className="text-sm text-gray-500">{idx + 1} / {cards.length}</span>
-        <button className="btn-secondary" onClick={() => go(1)} disabled={idx === cards.length - 1}>Next →</button>
+        <button className="px-4 py-2 rounded-lg border border-slate-200 text-slate-600 bg-white hover:bg-slate-50 transition-colors text-sm font-medium" onClick={() => go(-1)} disabled={idx === 0}>← Prev</button>
+        <span className="text-sm text-slate-500">{idx + 1} / {cards.length}</span>
+        <button className="px-4 py-2 rounded-lg border border-slate-200 text-slate-600 bg-white hover:bg-slate-50 transition-colors text-sm font-medium" onClick={() => go(1)} disabled={idx === cards.length - 1}>Next →</button>
       </div>
     </div>
   )
@@ -129,7 +129,7 @@ const MindMapNode = ({ data }) => {
           </button>
         )}
         <span className={`whitespace-nowrap font-bold tracking-tight ${
-          isRoot ? 'text-white text-base uppercase' : isBranch ? 'text-slate-800 text-sm' : 'text-slate-600 text-xs'
+          isRoot ? 'text-white text-base uppercase' : isBranch ? 'text-black text-sm' : 'text-slate-900 text-xs'
         }`}>
           {data.label}
         </span>
@@ -261,13 +261,13 @@ const MindmapViewer = ({ data }) => {
         <Panel position="top-right" className="p-3">
           <div className="bg-white px-4 py-2 rounded-full border border-blue-200 shadow-sm flex items-center gap-2">
             <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-            <span className="text-[10px] font-black text-blue-600 uppercase tracking-widest leading-none">Interactive Explorer</span>
+            <span className="text-[10px] font-black text-blue-800 uppercase tracking-widest leading-none">Interactive Explorer</span>
           </div>
         </Panel>
       </ReactFlow>
       
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 pointer-events-none opacity-0 group-hover/flow:opacity-100 transition-opacity duration-700">
-        <p className="text-[9px] font-bold text-blue-500 uppercase tracking-widest bg-white/80 backdrop-blur-md px-3 py-1 rounded-full border border-blue-100 shadow-sm">
+        <p className="text-[9px] font-bold text-slate-900 uppercase tracking-widest bg-white/80 backdrop-blur-md px-3 py-1 rounded-full border border-blue-100 shadow-sm">
           Drag nodes to arrange • Scroll to zoom • Click buttons to expand
         </p>
       </div>
@@ -281,23 +281,23 @@ const SlidesViewer = ({ data }) => {
   const slides = data?.slides || []
   return (
     <div className="space-y-4">
-      <div className="glass rounded-2xl p-8 text-center border border-brand-500/20 bg-gradient-to-br from-brand-600/10 to-blue-600/10">
-        <p className="text-xs text-brand-400 uppercase tracking-widest mb-2 font-black">Presentation Deck</p>
-        <h2 className="text-3xl font-black text-white tracking-tighter">{data?.title}</h2>
+      <div className="bg-gradient-to-br from-blue-50 to-white rounded-2xl p-8 text-center border border-blue-200 shadow-sm">
+        <p className="text-xs text-blue-600 uppercase tracking-widest mb-2 font-black">Presentation Deck</p>
+        <h2 className="text-3xl font-black text-slate-900 tracking-tighter">{data?.title}</h2>
       </div>
       <div className="flex gap-2 flex-wrap justify-center">
         {slides.map((_, i) => (
-          <button key={i} onClick={() => setCur(i)} className={`text-xs px-4 py-2 rounded-xl transition-all font-bold ${i === cur ? 'bg-brand-600 text-white shadow-lg' : 'glass text-gray-400 hover:text-white'}`}>{i + 1}</button>
+          <button key={i} onClick={() => setCur(i)} className={`text-xs px-4 py-2 rounded-xl transition-all font-bold ${i === cur ? 'bg-blue-600 text-white shadow-md' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'}`}>{i + 1}</button>
         ))}
       </div>
       {slides[cur] && (
-        <motion.div key={cur} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="glass rounded-2xl p-8 border border-white/5 shadow-2xl">
-          <h3 className="text-xl font-black text-white mb-6 pb-4 border-b border-white/10 flex items-center gap-3"><span className="text-brand-400">#0{cur+1}</span> {slides[cur].title}</h3>
+        <motion.div key={cur} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white rounded-2xl p-8 border border-slate-200 shadow-md">
+          <h3 className="text-xl font-black text-slate-900 mb-6 pb-4 border-b border-slate-100 flex items-center gap-3"><span className="text-blue-500">#0{cur+1}</span> {slides[cur].title}</h3>
           <ul className="space-y-4">
             {(slides[cur].bullets || []).map((b, bi) => (
-              <li key={bi} className="flex gap-4 text-base text-gray-200 leading-relaxed group">
-                <span className="text-brand-500 font-black group-hover:scale-125 transition-transform">▸</span>
-                <span className="prose prose-invert prose-sm"><ReactMarkdown remarkPlugins={[remarkGfm]}>{b}</ReactMarkdown></span>
+              <li key={bi} className="flex gap-4 text-base text-slate-700 leading-relaxed group">
+                <span className="text-blue-500 font-black group-hover:scale-125 transition-transform">▸</span>
+                <span className="prose prose-sm"><ReactMarkdown remarkPlugins={[remarkGfm]}>{b}</ReactMarkdown></span>
               </li>
             ))}
           </ul>
@@ -311,18 +311,18 @@ const SlidesViewer = ({ data }) => {
 const AudioViewer = ({ data, fileUrl }) => (
   <div className="space-y-5">
     {fileUrl && (
-      <div className="glass rounded-xl p-5 border border-white/10 shadow-2xl">
+      <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
         <div className="flex items-center gap-4 mb-5">
-          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center text-3xl shadow-lg ring-4 ring-indigo-500/10 animate-pulse">🎙️</div>
-          <div><p className="text-base font-black text-white tracking-tight">Audio Presentation</p><p className="text-xs text-gray-500 font-bold uppercase tracking-widest">{data?.duration_hint || '~2 minutes'}</p></div>
+          <div className="w-14 h-14 rounded-2xl bg-blue-100 flex items-center justify-center text-3xl shadow-inner ring-4 ring-blue-50 animate-pulse">🎙️</div>
+          <div><p className="text-base font-black text-slate-900 tracking-tight">Audio Presentation</p><p className="text-xs text-slate-500 font-bold uppercase tracking-widest">{data?.duration_hint || '~2 minutes'}</p></div>
         </div>
-        <audio controls className="w-full h-10" style={{ colorScheme: 'dark' }}><source src={fileUrl} type="audio/mpeg" /></audio>
+        <audio controls className="w-full h-10"><source src={fileUrl} type="audio/mpeg" /></audio>
       </div>
     )}
     {data?.summary && (
-      <div className="glass rounded-2xl p-6 border border-white/5 shadow-2xl">
-        <p className="text-[10px] font-black text-brand-400 uppercase tracking-widest mb-4 border-b border-white/5 pb-2">📝 Brief Transcript Summary</p>
-        <div className="prose prose-invert prose-sm max-w-none text-gray-300 leading-relaxed"><ReactMarkdown remarkPlugins={[remarkGfm]}>{data.summary}</ReactMarkdown></div>
+      <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-4 border-b border-slate-200 pb-2">📝 Brief Transcript Summary</p>
+        <div className="prose prose-sm max-w-none text-slate-700 leading-relaxed"><ReactMarkdown remarkPlugins={[remarkGfm]}>{data.summary}</ReactMarkdown></div>
       </div>
     )}
   </div>
@@ -331,27 +331,27 @@ const AudioViewer = ({ data, fileUrl }) => (
 // ── Report ────────────────────────────────────────────────────────────────────
 const ReportViewer = ({ data }) => (
   <div className="space-y-6">
-    {data?.title && <h2 className="text-3xl font-black text-white tracking-tighter">{data.title}</h2>}
+    {data?.title && <h2 className="text-3xl font-black text-slate-900 tracking-tighter">{data.title}</h2>}
     {data?.executive_summary && (
-      <div className="glass rounded-2xl p-6 border-l-4 border-brand-500 shadow-2xl">
-        <p className="text-[10px] font-black text-brand-400 uppercase tracking-widest mb-3">Executive Summary</p>
-        <div className="prose prose-invert prose-sm max-w-none text-gray-200 leading-relaxed"><ReactMarkdown remarkPlugins={[remarkGfm]}>{data.executive_summary}</ReactMarkdown></div>
+      <div className="bg-white rounded-2xl p-6 border-l-4 border-blue-500 shadow-sm border-y border-r border-slate-200">
+        <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-3">Executive Summary</p>
+        <div className="prose prose-sm max-w-none text-slate-700 leading-relaxed"><ReactMarkdown remarkPlugins={[remarkGfm]}>{data.executive_summary}</ReactMarkdown></div>
       </div>
     )}
     {data?.key_findings?.length > 0 && (
-      <div className="glass rounded-2xl p-6 border border-white/5">
-        <p className="text-[10px] font-black text-green-400 uppercase tracking-widest mb-4">Core Findings</p>
+      <div className="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <p className="text-[10px] font-black text-green-600 uppercase tracking-widest mb-4">Core Findings</p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {data.key_findings.map((f, i) => (
-            <div key={i} className="flex gap-3 bg-white/5 p-4 rounded-xl border border-white/5 hover:border-green-500/20 transition-all"><span className="text-green-500 font-black select-none text-sm">#0{i+1}</span><div className="prose prose-invert prose-sm"><ReactMarkdown remarkPlugins={[remarkGfm]}>{f}</ReactMarkdown></div></div>
+            <div key={i} className="flex gap-3 bg-white p-4 rounded-xl border border-slate-200 hover:border-green-300 transition-all shadow-sm"><span className="text-green-600 font-black select-none text-sm">#0{i+1}</span><div className="prose prose-sm"><ReactMarkdown remarkPlugins={[remarkGfm]}>{f}</ReactMarkdown></div></div>
           ))}
         </div>
       </div>
     )}
     {data?.detailed_analysis && (
-      <div className="glass rounded-2xl p-8 relative overflow-hidden border border-white/5 shadow-inner">
-        <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest mb-5">In-Depth Analysis</p>
-        <div className="prose prose-invert prose-sm max-w-none text-gray-300 leading-relaxed"><ReactMarkdown remarkPlugins={[remarkGfm]}>{data.detailed_analysis}</ReactMarkdown></div>
+      <div className="bg-white rounded-2xl p-8 relative overflow-hidden border border-slate-200 shadow-sm">
+        <p className="text-[10px] font-black text-blue-600 uppercase tracking-widest mb-5">In-Depth Analysis</p>
+        <div className="prose prose-sm max-w-none text-slate-700 leading-relaxed"><ReactMarkdown remarkPlugins={[remarkGfm]}>{data.detailed_analysis}</ReactMarkdown></div>
       </div>
     )}
   </div>
@@ -361,60 +361,60 @@ const ReportViewer = ({ data }) => (
 const InfographicViewer = ({ data }) => (
   <div className="space-y-5">
     <div className="text-center py-2">
-      <h2 className="text-2xl font-bold gradient-text">{data?.title}</h2>
-      {data?.subtitle && <p className="text-sm text-gray-400 mt-1">{data.subtitle}</p>}
+      <h2 className="text-2xl font-bold text-slate-900">{data?.title}</h2>
+      {data?.subtitle && <p className="text-sm text-slate-500 mt-1">{data.subtitle}</p>}
     </div>
     {data?.key_stats?.length > 0 && (
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {data.key_stats.map((s, i) => (
-          <div key={i} className="glass rounded-xl p-4 text-center hover:border-brand-500/30 transition-all">
+          <div key={i} className="bg-white rounded-xl p-4 text-center border border-slate-200 shadow-sm hover:border-blue-400 transition-all">
             <div className="text-2xl mb-2">{s.icon || '📊'}</div>
-            <div className="text-lg font-bold text-white">{s.value}</div>
-            <div className="text-xs text-gray-500 mt-1">{s.label}</div>
+            <div className="text-lg font-bold text-slate-900">{s.value}</div>
+            <div className="text-xs text-slate-500 mt-1">{s.label}</div>
           </div>
         ))}
       </div>
     )}
     {(data?.sections || []).map((sec, si) => (
-      <div key={si} className="glass rounded-xl p-4">
+      <div key={si} className="bg-slate-50 rounded-xl p-4 border border-slate-200 shadow-sm">
         <div className="flex items-center gap-2 mb-3">
-          <span className="w-6 h-6 rounded-full bg-brand-600/40 flex items-center justify-center text-xs text-brand-400 font-bold">{si + 1}</span>
-          <p className="text-sm font-semibold text-white">{sec.heading}</p>
+          <span className="w-6 h-6 rounded-full bg-blue-100 flex items-center justify-center text-xs text-blue-700 font-bold">{si + 1}</span>
+          <p className="text-sm font-semibold text-slate-900">{sec.heading}</p>
         </div>
         <ul className="space-y-1.5">{(sec.points || []).map((p, pi) => (
-          <li key={pi} className="flex gap-2 text-sm text-gray-300"><span className="text-brand-400">•</span>{p}</li>
+          <li key={pi} className="flex gap-2 text-sm text-slate-700"><span className="text-blue-500">•</span>{p}</li>
         ))}</ul>
       </div>
     ))}
-    {data?.footer && <p className="text-xs text-gray-600 text-center">{data.footer}</p>}
+    {data?.footer && <p className="text-xs text-slate-500 text-center">{data.footer}</p>}
   </div>
 )
 
 // ── Table ─────────────────────────────────────────────────────────────────────
 const TableViewer = ({ data }) => (
   <div className="space-y-3">
-    {data?.title && <h2 className="text-lg font-bold text-white">{data.title}</h2>}
-    <div className="overflow-x-auto rounded-xl border border-white/10">
+    {data?.title && <h2 className="text-lg font-bold text-slate-900">{data.title}</h2>}
+    <div className="overflow-x-auto rounded-xl border border-slate-200 shadow-sm bg-white">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-white/10 bg-white/5">
+          <tr className="border-b border-slate-200 bg-slate-50">
             {(data?.headers || []).map((h, i) => (
-              <th key={i} className="px-4 py-3 text-left text-xs font-semibold text-brand-400 uppercase tracking-wider whitespace-nowrap">{h}</th>
+              <th key={i} className="px-4 py-3 text-left text-xs font-semibold text-blue-700 uppercase tracking-wider whitespace-nowrap">{h}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {(data?.rows || []).map((row, ri) => (
-            <tr key={ri} className={`border-b border-white/5 hover:bg-white/5 transition-colors ${ri % 2 ? 'bg-white/2' : ''}`}>
+            <tr key={ri} className={`border-b border-slate-100 hover:bg-slate-50 transition-colors ${ri % 2 ? 'bg-slate-50/50' : 'bg-white'}`}>
               {(Array.isArray(row) ? row : [row]).map((cell, ci) => (
-                <td key={ci} className="px-4 py-3 text-gray-300">{String(cell ?? '')}</td>
+                <td key={ci} className="px-4 py-3 text-slate-700">{String(cell ?? '')}</td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
     </div>
-    {data?.notes && <p className="text-xs text-gray-600">* {data.notes}</p>}
+    {data?.notes && <p className="text-xs text-slate-500">* {data.notes}</p>}
   </div>
 )
 
@@ -734,24 +734,24 @@ export default function ArtifactViewer({ artifact, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-14 bg-black/70 backdrop-blur-sm animate-fade-in overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in"
       onClick={e => e.target === e.currentTarget && onClose()}
     >
-      <div className="glass rounded-2xl w-full max-w-3xl animate-slide-up mb-10 shadow-2xl shadow-black/50">
+      <div className="bg-white rounded-2xl w-full max-w-3xl flex flex-col max-h-[90vh] animate-slide-up shadow-2xl shadow-slate-200/50">
         {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-white/10 sticky top-0 glass-darker rounded-t-2xl z-10">
+        <div className="flex-shrink-0 flex items-center justify-between p-5 border-b border-slate-200 bg-slate-50 rounded-t-2xl z-10">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-blue-600 flex items-center justify-center text-xl">
+            <div className="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-xl text-blue-600">
               {ICONS[artifact.type] || '📎'}
             </div>
             <div>
-              <h2 className="text-sm font-bold text-white">{LABELS[artifact.type] || artifact.type}</h2>
-              <p className="text-xs text-gray-500">Generated {new Date(artifact.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</p>
+              <h2 className="text-sm font-bold text-slate-900">{LABELS[artifact.type] || artifact.type}</h2>
+              <p className="text-xs text-slate-500">Generated {new Date(artifact.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <a href={`/api/download/${artifact._id}`} download className="btn-secondary text-xs py-1.5 px-3">⬇️ Download</a>
-            <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-lg transition-colors text-gray-400 hover:text-white">
+            <a href={`/api/download/${artifact._id}`} download className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors">⬇️ Download</a>
+            <button onClick={onClose} className="p-2 hover:bg-slate-100 rounded-lg transition-colors text-slate-400 hover:text-slate-700">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
               </svg>
@@ -759,7 +759,7 @@ export default function ArtifactViewer({ artifact, onClose }) {
           </div>
         </div>
         {/* Body */}
-        <div className="p-5">{renderContent()}</div>
+        <div className="p-5 overflow-y-auto min-h-0">{renderContent()}</div>
       </div>
     </div>
   )
