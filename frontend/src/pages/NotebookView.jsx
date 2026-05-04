@@ -309,11 +309,11 @@ const MessageBubble = ({ msg }) => {
 
   return (
     <div className={`flex gap-3 ${isUser ? 'flex-row-reverse' : ''} animate-slide-up group`}>
-      <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg ${isUser ? 'bg-brand-600 shadow-brand-600/20 text-sm' : 'bg-brand-600 shadow-brand-600/20 text-white'}`}>
+      <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 shadow-sm border border-slate-200 ${isUser ? 'bg-brand-600 text-white' : 'bg-white text-brand-600'}`}>
         {isUser ? '👤' : <RiRobot2Line className="w-5 h-5" />}
       </div>
-      <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${isUser ? 'bg-brand-600 text-white rounded-tr-none' : 'glass text-gray-200 rounded-tl-none border border-white/5'}`}>
-        <div className="prose prose-invert prose-sm max-w-none break-words">
+      <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed shadow-sm ${isUser ? 'bg-brand-600 text-white rounded-tr-none' : 'bg-white text-slate-700 rounded-tl-none border border-slate-200'}`}>
+        <div className="prose prose-sm max-w-none break-words">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.content}</ReactMarkdown>
         </div>
       </div>
@@ -322,7 +322,7 @@ const MessageBubble = ({ msg }) => {
 }
 
 // ─── Chat Panel ───────────────────────────────────────────────────────────────
-const ChatPanel = ({ notebookId }) => {
+const ChatPanel = ({ notebookId, notebook, sources }) => {
   const [messages, setMessages] = useState([
     { role: 'assistant', content: "Hello! Ask me anything about your notebook sources. Use the ✚ button for web search, video recommendations, free resources, and deep thinking." }
   ])
@@ -389,8 +389,24 @@ const ChatPanel = ({ notebookId }) => {
   return (
     <div className="flex flex-col flex-1 min-h-0">
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto space-y-4 p-4 pb-2 scroll-smooth custom-scrollbar">
-        {messages.map((m, i) => <MessageBubble key={i} msg={m} />)}
+      <div className="flex-1 overflow-y-auto space-y-4 p-4 pb-2 scroll-smooth custom-scrollbar flex flex-col">
+        {messages.length <= 1 && (
+          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center animate-fade-in mt-auto mb-auto">
+            <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center text-4xl mb-6 shadow-md border border-slate-200">
+              🏫
+            </div>
+            <h2 className="text-3xl font-bold text-slate-900 mb-2">{notebook?.name || 'NotebookLM'}</h2>
+            <p className="text-sm text-slate-500 mb-6">{sources?.length || 0} source{(sources?.length || 0) !== 1 ? 's' : ''} • {new Date().toLocaleDateString('en-US', {month: 'short', day: 'numeric', year: 'numeric'})}</p>
+            <p className="max-w-2xl text-sm text-slate-600 leading-relaxed bg-white p-6 rounded-2xl border border-slate-200 text-left mx-auto shadow-sm">
+              {notebook?.summary || "Add sources on the left, then ask me to summarize, answer questions, or generate study guides based on your content."}
+            </p>
+            <div className="flex gap-4 mt-6 justify-center">
+              <button className="btn-secondary py-1.5 px-3 text-xs bg-white text-slate-600 hover:text-slate-900 border border-slate-200 shadow-sm" onClick={() => toast.success('Saved to notes')}><svg className="w-4 h-4 inline mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" /></svg> Save to note</button>
+              <button className="text-slate-400 hover:text-slate-700 p-1.5" onClick={() => toast.success('Customized')}><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg></button>
+            </div>
+          </div>
+        )}
+        {messages.length > 1 && messages.map((m, i) => <MessageBubble key={i} msg={m} />)}
         {loading && (
           <div className="flex gap-2">
             <div className="w-7 h-7 rounded-full bg-brand-600 flex items-center justify-center text-white"><RiRobot2Line className="w-4 h-4" /></div>
@@ -432,17 +448,17 @@ const ChatPanel = ({ notebookId }) => {
 
             {/* Dropdown menu */}
             {showPlus && (
-              <div className="absolute bottom-12 left-0 w-64 glass-darker rounded-2xl p-2 border border-white/10 shadow-2xl animate-slide-up z-50">
-                <p className="text-xs text-gray-500 font-semibold uppercase tracking-wider px-2 py-1.5">AI Tools</p>
+              <div className="absolute bottom-12 left-0 w-64 bg-white rounded-2xl p-2 border border-slate-200 shadow-xl animate-slide-up z-50">
+                <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider px-2 py-1.5">AI Tools</p>
                 {PLUS_OPTIONS.map(opt => (
                   <button key={opt.id} onClick={() => handlePlusOption(opt)}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/8 transition-all text-left group">
+                    className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-slate-50 transition-all text-left group">
                     <div className={`w-8 h-8 rounded-lg bg-gradient-to-br ${opt.color} flex items-center justify-center text-base flex-shrink-0 group-hover:scale-110 transition-transform`}>
                       {opt.icon}
                     </div>
                     <div>
-                      <p className="text-xs font-semibold text-white">{opt.label}</p>
-                      <p className="text-xs text-gray-500">{opt.desc}</p>
+                      <p className="text-xs font-semibold text-slate-900">{opt.label}</p>
+                      <p className="text-xs text-slate-500">{opt.desc}</p>
                     </div>
                   </button>
                 ))}
@@ -505,8 +521,8 @@ const ArtifactPanel = ({ notebookId }) => {
     { type: 'flashcards', label: 'Flashcards', icon: <MdStyle /> },
     { type: 'mindmap', label: 'Mind Map', icon: <MdAccountTree /> },
     { type: 'ppt', label: 'Slides', icon: <MdSlideshow /> },
-    { type: 'audio', label: 'Audio', icon: <MdMic /> },
-    { type: 'report', label: 'Report', icon: <MdAssignment /> },
+    { type: 'audio', label: 'Audio Overview', icon: <MdMic /> },
+    { type: 'report', label: 'Briefing Doc', icon: <MdAssignment /> },
     { type: 'infographic', label: 'Infographic', icon: <MdAutoAwesome /> },
     { type: 'table', label: 'Data Table', icon: <MdTableChart /> },
     { type: 'video', label: 'AI Video', icon: <MdMovieEdit /> },
@@ -515,19 +531,19 @@ const ArtifactPanel = ({ notebookId }) => {
   const activeTasks = Object.entries(tasks)
 
   return (
-    <div className="space-y-5 p-4 overflow-y-auto h-full">
+    <div className="space-y-5 p-4 overflow-y-auto h-full custom-scrollbar">
       <div>
-        <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-1.5"><span className="w-6 h-6 rounded-md bg-brand-600 flex items-center justify-center text-white"><IconZap className="w-3.5 h-3.5" /></span> Generate Artifacts</h3>
+        <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-1.5"><span className="w-6 h-6 rounded-md bg-brand-600 flex items-center justify-center text-white"><IconZap className="w-3.5 h-3.5" /></span> Notebook Guide</h3>
         <div className="grid grid-cols-2 gap-2">
           {GENERATORS.map(g => {
             const isRunning = activeTasks.some(([, t]) => t.type === g.type && ['pending', 'running'].includes(t.status))
             return (
               <button key={g.type} id={`generate-${g.type}-btn`}
-                className={`glass rounded-xl p-3 text-left hover:bg-white/8 transition-all ${isRunning ? 'opacity-70' : ''}`}
+                className={`glass rounded-xl p-3 text-left hover:border-brand-500/30 transition-all shadow-sm ${isRunning ? 'opacity-70' : ''}`}
                 onClick={() => !isRunning && generate(g.type)} disabled={loading || isRunning}>
-                <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-base mb-2 !text-white shadow-sm">{g.icon}</div>
-                <div className="text-xs font-medium text-gray-300">{g.label}</div>
-                {isRunning && <div className="mt-1.5 h-1 bg-white/10 rounded-full overflow-hidden"><div className="h-full bg-gradient-to-r from-brand-600 to-blue-600 rounded-full animate-pulse w-3/4" /></div>}
+                <div className="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center text-xl mb-2 text-brand-600">{g.icon}</div>
+                <div className="text-xs font-semibold text-slate-700">{g.label}</div>
+                {isRunning && <div className="mt-1.5 h-1 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-gradient-to-r from-brand-600 to-blue-600 rounded-full animate-pulse w-3/4" /></div>}
               </button>
             )
           })}
@@ -535,18 +551,18 @@ const ArtifactPanel = ({ notebookId }) => {
       </div>
 
       {activeTasks.length > 0 && (
-        <div className="glass rounded-xl p-4">
-          <h4 className="text-xs font-semibold text-gray-400 mb-3 flex items-center gap-2"><div className="w-2 h-2 bg-brand-500 rounded-full animate-pulse" /> Active Tasks</h4>
+        <div className="glass rounded-xl p-4 shadow-sm">
+          <h4 className="text-xs font-semibold text-slate-500 mb-3 flex items-center gap-2"><div className="w-2 h-2 bg-brand-500 rounded-full animate-pulse" /> Active Tasks</h4>
           <div className="space-y-2">
             {activeTasks.map(([id, task]) => (
               <div key={id} className="flex items-center gap-3">
-                <span>{typeIcons[task.type] || '⚡'}</span>
+                <span className="text-xl text-brand-600">{typeIcons[task.type] || '⚡'}</span>
                 <div className="flex-1">
                   <div className="flex justify-between items-center mb-1">
-                    <span className="text-xs font-medium text-gray-300">{task.type}</span>
-                    <span className={`tag text-xs ${task.status === 'running' ? 'bg-blue-500/20 text-blue-400' : 'bg-yellow-500/20 text-yellow-400'}`}>{task.status}</span>
+                    <span className="text-xs font-semibold text-slate-700">{task.type}</span>
+                    <span className={`tag text-xs ${task.status === 'running' ? 'bg-blue-50 text-blue-600' : 'bg-yellow-50 text-yellow-600'}`}>{task.status}</span>
                   </div>
-                  <div className="h-1 bg-white/10 rounded-full overflow-hidden">
+                  <div className="h-1 bg-slate-100 rounded-full overflow-hidden">
                     <div className="h-full bg-gradient-to-r from-brand-600 to-blue-600 rounded-full animate-pulse" style={{ width: task.status === 'running' ? '70%' : '30%' }} />
                   </div>
                 </div>
@@ -558,17 +574,17 @@ const ArtifactPanel = ({ notebookId }) => {
 
       {artifacts.length > 0 && (
         <div>
-          <h3 className="text-sm font-semibold text-white mb-3 flex items-center gap-1.5"><span className="w-6 h-6 rounded-md bg-brand-600 flex items-center justify-center text-white"><IconGrid className="w-3.5 h-3.5" /></span> Generated ({artifacts.length})</h3>
+          <h3 className="text-sm font-semibold text-slate-900 mb-3 flex items-center gap-1.5"><span className="w-6 h-6 rounded-md bg-brand-600 flex items-center justify-center text-white"><IconGrid className="w-3.5 h-3.5" /></span> Saved Notes ({artifacts.length})</h3>
           <div className="space-y-2">
             {artifacts.map(a => (
-              <div key={a._id} className="glass rounded-xl p-3 flex items-center gap-3 hover:border-white/15 transition-all">
-                <span className="text-xl">{typeIcons[a.type] || '📎'}</span>
+              <div key={a._id} className="glass rounded-xl p-3 flex items-center gap-3 hover:border-brand-500/30 transition-all shadow-sm">
+                <span className="text-xl text-brand-600">{typeIcons[a.type] || '📎'}</span>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-gray-200 capitalize">{a.type}</p>
-                  <p className="text-xs text-gray-600">{new Date(a.created_at).toLocaleDateString()}</p>
+                  <p className="text-sm font-semibold text-slate-800 capitalize">{a.type}</p>
+                  <p className="text-xs text-slate-500">{new Date(a.created_at).toLocaleDateString()}</p>
                 </div>
                 <div className="flex gap-1.5 flex-shrink-0">
-                  <button onClick={() => setViewArtifact(a)} className="btn-primary text-xs px-2.5 py-1.5">👁️ View</button>
+                  <button onClick={() => setViewArtifact(a)} className="btn-secondary text-xs px-2.5 py-1.5">👁️ View</button>
                   <a href={getDownloadUrl(a._id)} download className="btn-secondary text-xs px-2.5 py-1.5" title="Download">⬇️</a>
                 </div>
               </div>
@@ -664,76 +680,66 @@ export default function NotebookView() {
   return (
     <div className="gradient-bg learning-shell h-[100dvh] flex flex-col">
       {/* Header */}
-      <header className="glass sticky top-0 z-40 border-b border-slate-200/80">
-        <div className="px-3 md:px-6 py-3 flex items-center gap-2 md:gap-4">
-          {/* Back */}
-          <button onClick={() => navigate('/')} className="p-2 hover:bg-slate-100 rounded-lg transition-colors text-slate-500 hover:text-slate-800 flex-shrink-0">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
-          </button>
-          {/* Title */}
-          <div className="flex items-center gap-2 min-w-0 flex-1">
-            <div className="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-brand-600 flex items-center justify-center text-white shadow-md shadow-brand-600/30 flex-shrink-0"><IconDoc className="w-4 h-4 md:w-5 md:h-5" /></div>
-            <div className="min-w-0">
-              <h1 className="text-xs md:text-sm font-bold text-slate-900 leading-tight truncate">{notebook?.name}</h1>
-              <p className="text-xs text-slate-500">{sources.length} source{sources.length !== 1 ? 's' : ''}</p>
+      <header className="glass sticky top-0 z-40 border-b border-slate-200">
+        <div className="px-4 py-3 flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            {/* Title / Back */}
+            <div className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity" onClick={() => navigate('/')}>
+              <div className="w-8 h-8 rounded-full bg-brand-600 flex items-center justify-center text-white font-bold shadow-sm"><IconDoc className="w-4 h-4" /></div>
+              <h1 className="text-sm font-semibold text-slate-900 leading-tight">{notebook?.name || 'NotebookLM'}</h1>
             </div>
           </div>
-          {/* Tab switcher */}
-          <div className="flex items-center gap-1 bg-slate-100 rounded-xl p-1 border border-slate-200 flex-shrink-0">
-            {[{ key: 'chat', label: 'Chat', icon: <MdChat className="w-3.5 h-3.5" /> }, { key: 'artifacts', label: 'Artifacts', icon: <IconZap className="w-3.5 h-3.5" /> }].map(t => (
-              <button key={t.key} onClick={() => { setActiveTab(t.key); setSidebarOpen(false) }}
-                className={`text-xs font-medium px-2 sm:px-3 md:px-4 py-1.5 rounded-lg transition-all flex items-center gap-1 ${activeTab === t.key ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-white'}`}>
-                {t.icon}<span className="hidden sm:inline">{t.label}</span>
-              </button>
-            ))}
+          {/* Header Right Actions */}
+          <div className="flex items-center gap-2">
+            <button className="btn-secondary text-xs py-1.5 px-3 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-full flex items-center gap-1.5 shadow-sm" onClick={() => navigate('/')}>
+              <IconPlus className="w-3.5 h-3.5" /> Create notebook
+            </button>
           </div>
-          {/* Hamburger — mobile only */}
-          <button
-            onClick={() => setSidebarOpen(v => !v)}
-            className="md:hidden p-2 hover:bg-slate-100 rounded-lg transition-colors text-slate-600 flex-shrink-0"
-            title="Sources & Summary"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h7" />
-            </svg>
-          </button>
         </div>
       </header>
 
-      {/* Body */}
-      <div className="flex flex-1 overflow-hidden relative">
-        {/* Mobile backdrop */}
-        {sidebarOpen && (
-          <div className="fixed inset-0 z-40 bg-black/50 md:hidden" onClick={() => setSidebarOpen(false)} />
-        )}
-        {/* Sidebar — slide-in on mobile, static on desktop */}
-        <aside className={`
-          fixed inset-y-0 left-0 z-50 w-80 flex flex-col shadow-2xl bg-white
-          transform transition-transform duration-300 ease-in-out
-          md:relative md:inset-auto md:z-auto md:w-72 md:shadow-none md:translate-x-0
-          md:border-r md:border-slate-200 md:flex
-          ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}
-        `}>
-          {/* Mobile sidebar close bar */}
-          <div className="md:hidden flex items-center justify-between px-4 pt-14 pb-3 border-b border-slate-200 bg-white">
-            <span className="text-sm font-semibold text-slate-800">Sources & Summary</span>
-            <button onClick={() => setSidebarOpen(false)} className="p-1.5 hover:bg-slate-100 rounded-lg text-slate-500">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
-            </button>
+      {/* Body - 3 Column Layout */}
+      <div className="flex flex-1 overflow-hidden">
+        
+        {/* Left Column: Sources */}
+        <aside className="w-[320px] flex-shrink-0 flex flex-col border-r border-slate-200 bg-slate-50">
+          <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+            <span className="text-sm font-semibold text-slate-900">Sources</span>
           </div>
-          <div className="flex-1 overflow-y-auto p-3 space-y-3">
-            <SummaryPanel notebookId={id} summary={notebook?.summary} />
-            <SourceUpload notebookId={id} onSourceAdded={(src) => { handleSourceAdded(src); setSidebarOpen(false) }} />
-            <div className="glass rounded-xl p-4">
-              <h3 className="text-sm font-semibold text-white mb-1 flex items-center gap-1.5"><span className="w-6 h-6 rounded-md bg-brand-600 flex items-center justify-center text-white"><IconBook className="w-3.5 h-3.5" /></span> Sources ({sources.length})</h3>
-              <SourceList sources={sources} onDelete={handleDeleteSource} onChatWithSource={(src) => { handleChatWithSource(src); setSidebarOpen(false) }} />
+          <div className="flex-1 overflow-y-auto p-3 space-y-4 custom-scrollbar">
+            <SourceUpload notebookId={id} onSourceAdded={handleSourceAdded} />
+            <div className="glass rounded-xl p-3 shadow-sm border border-slate-200">
+              <div className="flex justify-between items-center mb-1 px-1">
+                <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">Search the web for new sources</span>
+              </div>
+              <SourceList sources={sources} onDelete={handleDeleteSource} onChatWithSource={handleChatWithSource} />
+            </div>
+            {/* Optional Summary down below if needed */}
+            <div className="mt-4">
+              <SummaryPanel notebookId={id} summary={notebook?.summary} />
             </div>
           </div>
         </aside>
-        {/* Main content */}
-        <main className="flex-1 flex flex-col overflow-hidden min-w-0">
-          {activeTab === 'chat' ? <ChatPanel notebookId={id} /> : <ArtifactPanel notebookId={id} />}
+
+        {/* Middle Column: Chat */}
+        <main className="flex-1 flex flex-col min-w-0 bg-white">
+          <div className="px-4 py-3 border-b border-slate-200 bg-white shadow-sm z-10 flex items-center justify-between">
+            <span className="text-sm font-semibold text-slate-900">Chat</span>
+            <button className="text-xs text-slate-500 hover:text-slate-900 flex items-center gap-1" onClick={() => toast('Customize view clicked', {icon: '👁️'})}><MdVisibility /> Customize</button>
+          </div>
+          <ChatPanel notebookId={id} notebook={notebook} sources={sources} />
         </main>
+
+        {/* Right Column: Studio / Notebook Guide */}
+        <aside className="w-[360px] flex-shrink-0 flex flex-col border-l border-slate-200 bg-slate-50">
+          <div className="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
+            <span className="text-sm font-semibold text-slate-900">Studio</span>
+          </div>
+          <div className="flex-1 overflow-y-auto p-2">
+            <ArtifactPanel notebookId={id} />
+          </div>
+        </aside>
+
       </div>
     </div>
   )

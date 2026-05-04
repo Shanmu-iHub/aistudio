@@ -66,18 +66,8 @@
 
 /* Custom gradient background */
 .gradient-bg {
-  background: linear-gradient(180deg, #eef2f8 0%, #f8fafc 35%, #eef2f8 100%);
+  background: #f4f6fb;
 }
-
-/* Keep existing JSX readable on the new light theme */
-.gradient-bg .text-white { color: #0f172a; }
-.gradient-bg .text-gray-600 { color: #64748b; }
-.gradient-bg .text-gray-500 { color: #64748b; }
-.gradient-bg .text-gray-400 { color: #475569; }
-.gradient-bg .glass-darker .text-white { color: #ffffff; }
-.gradient-bg .glass-darker .text-gray-500 { color: #cbd5e1; }
-.gradient-bg .btn-primary,
-.gradient-bg .btn-primary * { color: #ffffff !important; }
 
 /* Notebook view readability tuning on light theme */
 .learning-shell .glass-darker {

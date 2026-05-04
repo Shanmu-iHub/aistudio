@@ -168,18 +168,18 @@ export default function Dashboard() {
           {/* Left */}
           <div className="flex-1 w-full">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-200 bg-blue-50 text-blue-600 text-xs font-semibold mb-4">
-              <IconSpark className="w-3.5 h-3.5" /> AI-Powered Learning
+              <IconSpark className="w-3.5 h-3.5" /> AI Research Assistant
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-slate-900 leading-[1.1] tracking-tight mb-4">
-              Your AI-Powered<br />
-              <span className="text-blue-600">Workspace</span>
+              Your AI Research<br />
+              <span className="text-blue-600">Partner</span>
             </h1>
             <p className="text-slate-500 text-base sm:text-lg leading-relaxed mb-6 max-w-lg">
-              Build subject notebooks, add sources from PDFs, links, YouTube and notes, then generate study-ready quizzes, flashcards, mind maps and more.
+              Create subject notebooks, ground them in your own sources (PDFs, links, YouTube, text), and let NotebookLM generate study guides, briefing docs, audio overviews, and more.
             </p>
             <button id="new-notebook-btn" onClick={() => setShowCreate(true)}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-base transition-colors shadow-md shadow-blue-200">
-              + New NotebookLM
+              + New Notebook
             </button>
           </div>
 
@@ -194,7 +194,7 @@ export default function Dashboard() {
           {[
             { icon: <IconNotebook className="w-6 h-6 text-blue-600" />, value: notebooks.length, label: 'Notebooks' },
             { icon: <IconNotebook className="w-6 h-6 text-blue-600" />, value: totalSources, label: 'Total Sources' },
-            { icon: <IconSpark className="w-6 h-6 text-blue-600" />, value: 8, label: 'AI Tools Available' },
+            { icon: <IconSpark className="w-6 h-6 text-blue-600" />, value: 8, label: 'Notebook Guide Tools' },
           ].map(s => (
             <div key={s.label} className="flex-1 flex items-center gap-4 px-5 py-4">
               <div className="w-12 h-12 rounded-xl bg-blue-50 flex items-center justify-center flex-shrink-0">{s.icon}</div>
@@ -250,9 +250,9 @@ export default function Dashboard() {
                 <IconNotebook className="w-8 h-8" />
               </div>
               <h3 className="text-lg font-bold text-slate-800">No notebooks yet</h3>
-              <p className="text-sm text-slate-500">Start by creating your first AI workspace</p>
+              <p className="text-sm text-slate-500">Start by creating your first notebook</p>
               <button onClick={() => setShowCreate(true)} className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors shadow-md shadow-blue-200">
-                + Create NotebookLM
+                + New Notebook
               </button>
             </div>
           </>
