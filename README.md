@@ -137,3 +137,4 @@ mongod --dbpath C:\data\db
 ```
 
 Database: `notebookllm` (auto-created)
+# aistudio
